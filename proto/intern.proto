@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package proto;
+
+option go_package = "./gen";
+
+message InternRequest {
+  string id = 1;
+}
+
+message InternResponse {
+  string id = 1;
+  string name = 2;
+  string email = 3;
+}
+
+// Naya message jo list return karega
+message InternListResponse {
+  repeated InternResponse interns = 1;
+}
+
+service InternService {
+  // Method ko badal kar InternListResponse kar diya
+  rpc GetIntern(InternRequest) returns (InternListResponse);
+}
